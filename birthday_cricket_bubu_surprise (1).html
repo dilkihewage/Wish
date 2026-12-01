@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love • 2000.12.03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #101f3c 0%, #08162e 65%, #050e20 100%);
+      color: #f8fbff;
+      min-height: 100vh;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Soft Romantic Animations */
+    @keyframes floatSoftHeart {
+      0% {
+        transform: translateY(0) scale(0.65) rotate(-6deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.95;
+      }
+      70% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-135px) scale(1.25) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bubuLeanKiss {
+      0% { transform: translateX(0) rotate(0deg) scale(1); }
+      35% { transform: translateX(30px) rotate(11deg) scale(1.04); }
+      65% { transform: translateX(34px) rotate(13deg) scale(1.06); }
+      100% { transform: translateX(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes duduShyHappy {
+      0%, 100% { transform: scale(1) translateY(0); }
+      45% { transform: scale(1.05) translateY(-4px) rotate(-3deg); }
+      75% { transform: scale(1.02) translateY(-2px) rotate(2deg); }
+    }
+
+    @keyframes gentleBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes warmReveal {
+      0% { transform: translateY(18px) scale(0.96); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes bokehFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+      50% { transform: translate(12px, -18px) scale(1.15); opacity: 0.65; }
+    }
+
+    .animate-bubu-kiss {
+      animation: bubuLeanKiss 0.75s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .animate-dudu-happy {
+      animation: duduShyHappy 0.75s ease-out;
+    }
+
+    .animate-breathe {
+      animation: gentleBreathe 3.2s ease-in-out infinite;
+    }
+
+    .animate-warm-reveal {
+      animation: warmReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .heart-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatSoftHeart 1.6s ease-out forwards;
+      z-index: 40;
+      filter: drop-shadow(0 4px 10px rgba(96, 165, 250, 0.45));
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(18px);
+      animation: bokehFloat 6s ease-in-out infinite;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+      border-bottom: 4px solid #0284c7;
+      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.35);
+      transition: all 0.12s ease;
+    }
+    .btn-gold:active {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+    }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #60a5fa 0%, #1d4ed8 100%);
+      border-bottom: 4px solid #1e3a8a;
+      box-shadow: 0 10px 28px -5px rgba(37, 99, 235, 0.45);
+      transition: all 0.15s ease;
+    }
+    .btn-rose:active {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+    }
+
+    canvas#cricketCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      touch-action: manipulation;
+    }
+
+    #soundToggleBtn {
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+      justify-content: center;
+    }
+
+    #commentaryBanner {
+      width: max-content;
+      max-width: calc(100% - 1rem);
+      white-space: normal;
+      text-align: center;
+    }
+
+    @media (max-width: 639px) {
+      #canvasContainer { min-height: 290px; }
+      #gameOverlay {
+        padding: 1rem;
+        justify-content: safe center;
+        overflow-y: auto;
+      }
+      #gameOverlay > * { flex-shrink: 0; }
+      #overlayTitle { font-size: clamp(1.45rem, 6vw, 1.875rem); }
+      #overlayDesc { margin-bottom: 1rem; }
+      #startMatchBtn { padding-inline: 1.25rem; }
+      #stageBubu, #stageWish { padding: clamp(0.875rem, 4vw, 1.5rem); }
+      #kissProgress { flex-wrap: wrap; }
+      #kissStageArea { height: clamp(11rem, 56vw, 16rem); }
+      #bubuCharacter, #duduCharacter {
+        width: clamp(4.5rem, 33vw, 9rem);
+        height: auto;
+        aspect-ratio: 10 / 11;
+      }
+      #birthdayDate { flex-wrap: wrap; gap: 0.375rem 0.75rem; justify-content: center; }
+      #birthdayLetter { padding: clamp(0.875rem, 4vw, 1.25rem); }
+      #replayActions { width: 100%; }
+      #replayActions button { width: 100%; min-height: 44px; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen p-3 sm:p-5">
+
+  <!-- Top Header & Sound Toggle -->
+  <header class="w-full max-w-2xl flex items-center justify-between bg-slate-900/[.85] backdrop-blur-md border border-sky-500/20 rounded-2xl px-4 py-2.5 shadow-xl z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-sky-500/[.15] border border-sky-400/30 flex items-center justify-center text-xl">
+        🏏
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-sky-300 tracking-wide leading-tight">Blue Hour Super Over</h1>
+        <p class="text-[11px] sm:text-xs text-slate-400">Hit a Sixer to unlock Bubu's Birthday Surprise</p>
+      </div>
+    </div>
+
+    <button id="soundToggleBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer" title="Toggle Sound">
+      <span id="soundIcon">🔊</span>
+      <span class="hidden sm:inline" id="soundLabel">Audio On</span>
+    </button>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="w-full max-w-2xl flex-1 flex flex-col items-center justify-center my-3 relative">
+
+    <!-- ==================== STAGE 1: REALISTIC STADIUM CRICKET ==================== -->
+    <section id="stageCricket" class="w-full flex flex-col items-center gap-3">
+      
+      <!-- Realistic Broadcast Scoreboard -->
+      <div class="w-full grid grid-cols-3 gap-2 sm:gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-3 shadow-xl text-center">
+        <div class="bg-slate-950/80 rounded-xl p-2 border border-slate-800/80">
+          <div class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Score / Target</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-emerald-400">
+            <span id="runsDisplay">0</span> <span class="text-slate-400 text-xs sm:text-sm font-semibold">/ Hit a 6!</span>
+          </div>
+        </div>
+        <div class="bg-slate-950/80 rounded-xl p-2 border border-slate-800/80">
+          <div class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Balls Left</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-sky-400" id="ballsDisplay">6</div>
+        </div>
+        <div class="bg-slate-950/80 rounded-xl p-2 border border-slate-800/80">
+          <div class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Wickets</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-blue-400"><span id="wicketsDisplay">0</span> / 3</div>
+        </div>
+      </div>
+
+      <!-- Stadium Canvas Wrapper -->
+      <div id="canvasContainer" class="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-950 rounded-2xl overflow-hidden border border-sky-500/25 shadow-2xl">
+        <canvas id="cricketCanvas"></canvas>
+
+        <!-- Broadcast Commentary Pill -->
+        <div id="commentaryBanner" class="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-slate-950/90 border border-sky-400/50 text-sky-300 font-bold text-xs sm:text-base tracking-wide shadow-xl opacity-0 transition-opacity duration-200 whitespace-nowrap">
+          READY AT THE CREASE
+        </div>
+
+        <!-- Match Intro / Retry Modal -->
+        <div id="gameOverlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
+          <div class="px-3 py-1 rounded-full bg-sky-500/[.15] border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            Birthday Championship Match
+          </div>
+          <h2 id="overlayTitle" class="font-serif-romantic text-3xl sm:text-4xl font-bold text-white mb-2">Step Up to the Crease, Champ</h2>
+          <p id="overlayDesc" class="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed mb-6">
+            Watch the seam of the ball as it pitches and time your swing right in the <span class="text-sky-300 font-semibold">Blue Sweet Spot</span>. Smash a <span class="text-emerald-400 font-bold">MASSIVE SIX</span> to win the match and unlock Bubu's birthday kisses!
+          </p>
+          <button id="startMatchBtn" class="btn-gold px-8 py-3.5 rounded-2xl text-slate-950 font-extrabold text-base sm:text-lg tracking-wide cursor-pointer">
+            TAKE GUARD 🏏
+          </button>
+        </div>
+      </div>
+
+      <!-- Batting Control Button -->
+      <div class="w-full flex flex-col items-center gap-1.5 mt-1">
+        <button id="swingBtn" class="btn-gold w-full sm:w-80 py-4 rounded-2xl text-slate-950 font-extrabold text-lg sm:text-xl tracking-wider cursor-pointer flex items-center justify-center gap-2">
+          <span>🏏 SWING WILLOW</span>
+        </button>
+        <p class="text-[11px] text-slate-400">Tap the pitch, click Swing, or press <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-200">Space</kbd> when the ball hits the blue zone</p>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: AUTHENTIC BUBU & DUDU 3 KISSES ==================== -->
+    <section id="stageBubu" class="hidden w-full bg-gradient-to-b from-[#183d70] via-[#112952] to-slate-950 border border-blue-400/30 rounded-3xl p-5 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+      
+      <!-- Warm Golden & Rose Bokeh Lights (No Confetti!) -->
+      <div class="bokeh-orb w-32 h-32 bg-sky-400/20 top-4 left-6"></div>
+      <div class="bokeh-orb w-40 h-40 bg-blue-500/20 bottom-6 right-6" style="animation-delay: 2s;"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-blue-500/[.15] border border-blue-400/[.35] text-blue-200 text-xs font-semibold tracking-wide mb-2">
+          <span>✨ What a Sixer! Match Won ✨</span>
+        </div>
+        <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-blue-100 mb-1">Bubu's Birthday Kisses For You</h2>
+        <p id="kissSubtitle" class="text-xs sm:text-sm text-blue-200/[.85] mb-4">Bubu is coming close to give you 3 sweet kisses...</p>
+
+        <!-- Kiss Progress Pills -->
+        <div id="kissProgress" class="flex items-center justify-center gap-2.5 sm:gap-3 mb-5">
+          <div id="kissBadge1" class="px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 text-slate-400 font-semibold text-xs sm:text-sm transition-all duration-300">
+            Kiss 1 💋
+          </div>
+          <div id="kissBadge2" class="px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 text-slate-400 font-semibold text-xs sm:text-sm transition-all duration-300">
+            Kiss 2 💋
+          </div>
+          <div id="kissBadge3" class="px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 text-slate-400 font-semibold text-xs sm:text-sm transition-all duration-300">
+            Kiss 3 💋
+          </div>
+        </div>
+
+        <!-- Warm Romantic Stage with Authentic Bubu & Dudu Illustrations -->
+        <div id="kissStageArea" class="relative w-full h-64 sm:h-72 bg-gradient-to-b from-blue-200/10 via-sky-100/5 to-blue-950/30 backdrop-blur-sm rounded-2xl border border-blue-300/20 flex flex-col items-center justify-end pb-5 overflow-hidden mb-5 shadow-inner">
+          
+          <!-- Soft Warm Spotlight -->
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(96,165,250,0.18),transparent_68%)] pointer-events-none"></div>
+
+          <!-- Floating Kiss Callout -->
+          <div id="bigKissPopup" class="absolute top-4 left-1/2 -translate-x-1/2 font-serif-romantic text-2xl sm:text-3xl font-bold text-blue-200 drop-shadow opacity-0 transition-all duration-300 pointer-events-none">
+            Mwaaah! 💋
+          </div>
+
+          <!-- Authentic Bubu (White Chubby Bear) & Dudu (Brown Chubby Bear) Pair -->
+          <div class="relative flex items-end justify-center gap-1 sm:gap-3 z-10">
+            
+            <!-- REALISTIC ILLUSTRATED BUBU (Cute Round White Bear) -->
+            <div id="bubuCharacter" class="relative w-36 h-40 sm:w-44 sm:h-48 animate-breathe origin-bottom">
+              <svg viewBox="0 0 200 220" class="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]">
+                <defs>
+                  <radialGradient id="bubuFur" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="75%" stop-color="#faf7f5"/>
+                    <stop offset="100%" stop-color="#e7e0da"/>
+                  </radialGradient>
+                  <radialGradient id="bubuBlush" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Soft Ground Shadow -->
+                <ellipse cx="100" cy="206" rx="54" ry="9" fill="rgba(0,0,0,0.32)"/>
+
+                <!-- Cute Little Birthday Crown / Party Hat -->
+                <polygon points="94,14 74,48 116,46" fill="#f43f5e" stroke="#4a3531" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M80,36 Q95,41 110,35" stroke="#fde047" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="94" cy="13" r="6" fill="#fde047" stroke="#4a3531" stroke-width="2.5"/>
+
+                <!-- Bubu Round Ears -->
+                <circle cx="56" cy="58" r="18" fill="url(#bubuFur)" stroke="#4a3531" stroke-width="3.5"/>
+                <circle cx="57" cy="59" r="9" fill="#fbcfe8"/>
+                <circle cx="138" cy="56" r="18" fill="url(#bubuFur)" stroke="#4a3531" stroke-width="3.5"/>
+                <circle cx="137" cy="57" r="9" fill="#fbcfe8"/>
+
+                <!-- Bubu Plump Tummy / Body -->
+                <path d="M52,148 C48,182 64,204 100,204 C136,204 152,182 148,148 C145,128 130,118 100,118 C70,118 55,128 52,148 Z" fill="url(#bubuFur)" stroke="#4a3531" stroke-width="3.5"/>
+                
+                <!-- Cute Little Feet -->
+                <ellipse cx="76" cy="202" rx="14" ry="8" fill="#f5efe9" stroke="#4a3531" stroke-width="3"/>
+                <ellipse cx="124" cy="202" rx="14" ry="8" fill="#f5efe9" stroke="#4a3531" stroke-width="3"/>
+
+                <!-- Bubu Chubby Head -->
+                <path d="M40,94 C40,56 66,40 98,40 C130,40 156,56 156,94 C156,126 132,140 98,140 C64,140 40,126 40,94 Z" fill="url(#bubuFur)" stroke="#4a3531" stroke-width="3.5"/>
+
+                <!-- Bubu Cute Rosy Cheeks -->
+                <ellipse cx="64" cy="102" rx="15" ry="10" fill="url(#bubuBlush)"/>
+                <ellipse cx="134" cy="100" rx="15" ry="10" fill="url(#bubuBlush)"/>
+
+                <!-- Bubu Expressive Dark Eyes (Slightly turned toward Dudu) -->
+                <circle cx="84" cy="88" r="6" fill="#291d1a"/>
+                <circle cx="86" cy="86" r="2" fill="#ffffff"/>
+                <circle cx="122" cy="87" r="6" fill="#291d1a"/>
+                <circle cx="124" cy="85" r="2" fill="#ffffff"/>
+
+                <!-- Tiny Cute Eyebrows -->
+                <path d="M78,77 Q84,74 89,77" stroke="#4a3531" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M117,76 Q123,73 128,76" stroke="#4a3531" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                <!-- Bubu Cute Nose & Pouty Kiss Lips -->
+                <ellipse cx="105" cy="94" rx="4.5" ry="3.2" fill="#291d1a"/>
+                <path d="M102,102 Q111,99 107,104 Q112,108 102,107" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Bubu Chubby Arms Reaching Out to Hold Dudu -->
+                <path d="M134,142 C152,136 164,144 160,155 C156,164 140,162 128,156" fill="url(#bubuFur)" stroke="#4a3531" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M62,146 C46,154 44,168 54,171 C62,173 70,164 74,156" fill="url(#bubuFur)" stroke="#4a3531" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- REALISTIC ILLUSTRATED DUDU (Cute Round Brown Bear) -->
+            <div id="duduCharacter" class="relative w-36 h-40 sm:w-44 sm:h-48 animate-breathe origin-bottom" style="animation-delay: 0.4s;">
+              <svg viewBox="0 0 200 220" class="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]">
+                <defs>
+                  <radialGradient id="duduFur" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#a1623b"/>
+                    <stop offset="70%" stop-color="#854d2b"/>
+                    <stop offset="100%" stop-color="#693b1e"/>
+                  </radialGradient>
+                  <radialGradient id="duduBlush" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Soft Ground Shadow -->
+                <ellipse cx="100" cy="206" rx="54" ry="9" fill="rgba(0,0,0,0.32)"/>
+
+                <!-- Dudu Round Ears -->
+                <circle cx="62" cy="56" r="18" fill="url(#duduFur)" stroke="#3b2110" stroke-width="3.5"/>
+                <circle cx="63" cy="57" r="9" fill="#d6a37a"/>
+                <circle cx="144" cy="58" r="18" fill="url(#duduFur)" stroke="#3b2110" stroke-width="3.5"/>
+                <circle cx="143" cy="59" r="9" fill="#d6a37a"/>
+
+                <!-- Dudu Plump Tummy / Body -->
+                <path d="M52,148 C48,182 64,204 100,204 C136,204 152,182 148,148 C145,128 130,118 100,118 C70,118 55,128 52,148 Z" fill="url(#duduFur)" stroke="#3b2110" stroke-width="3.5"/>
+                
+                <!-- Soft Cream Belly Patch -->
+                <ellipse cx="98" cy="166" rx="26" ry="24" fill="#e7cba9" opacity="0.85"/>
+
+                <!-- Cute Little Feet -->
+                <ellipse cx="76" cy="202" rx="14" ry="8" fill="#784424" stroke="#3b2110" stroke-width="3"/>
+                <ellipse cx="124" cy="202" rx="14" ry="8" fill="#784424" stroke="#3b2110" stroke-width="3"/>
+
+                <!-- Dudu Chubby Head -->
+                <path d="M44,94 C44,56 70,40 102,40 C134,40 160,56 160,94 C160,126 136,140 102,140 C68,140 44,126 44,94 Z" fill="url(#duduFur)" stroke="#3b2110" stroke-width="3.5"/>
+
+                <!-- Dudu Cream Muzzle / Snout -->
+                <ellipse cx="96" cy="105" rx="22" ry="16" fill="#f3dec4"/>
+
+                <!-- Dudu Shy Happy Curved Eyes -->
+                <path d="M70,88 Q77,80 84,88" stroke="#291509" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M108,88 Q115,80 122,88" stroke="#291509" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+                <!-- Dudu Rosy Blushing Cheeks (Deepen on each kiss!) -->
+                <ellipse id="duduCheekLeft" cx="64" cy="101" rx="16" ry="10" fill="url(#duduBlush)" opacity="0.5"/>
+                <ellipse id="duduCheekRight" cx="132" cy="101" rx="16" ry="10" fill="url(#duduBlush)" opacity="0.5"/>
+
+                <!-- Dudu Cute Nose & Sweet Smile -->
+                <ellipse cx="95" cy="98" rx="5.5" ry="3.8" fill="#291509"/>
+                <path d="M87,107 Q95,116 104,107" stroke="#291509" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+                <!-- Dudu Chubby Arms -->
+                <path d="M64,144 C46,140 36,150 42,160 C47,168 62,164 72,157" fill="url(#duduFur)" stroke="#3b2110" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M138,146 C154,154 156,168 146,171 C138,173 130,164 126,156" fill="url(#duduFur)" stroke="#3b2110" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+          </div>
+
+          <!-- Warm Ground Floor Line -->
+          <div class="w-4/5 h-px bg-gradient-to-r from-transparent via-blue-300/30 to-transparent mt-1"></div>
+        </div>
+
+        <!-- Kiss Action Button -->
+        <button id="giveKissBtn" class="btn-rose px-8 py-3.5 rounded-2xl text-white font-bold text-sm sm:text-base tracking-wide cursor-pointer">
+          💋 Receive Kiss #1 from Bubu
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: HEARTFELT BIRTHDAY LOVE LETTER (NO CONFETTI) ==================== -->
+    <section id="stageWish" class="hidden w-full bg-gradient-to-br from-[#163564] via-[#0d2348] to-[#08172f] border border-sky-400/[.35] rounded-3xl p-6 sm:p-9 shadow-2xl text-center relative overflow-hidden">
+      
+      <!-- Warm Candlelight / Starlight Ambient Glow (Strictly No Confetti) -->
+      <div class="bokeh-orb w-44 h-44 bg-sky-500/[.15] -top-10 -left-10"></div>
+      <div class="bokeh-orb w-48 h-48 bg-blue-500/[.15] -bottom-10 -right-10" style="animation-delay: 2.5s;"></div>
+
+      <div class="relative z-10 flex flex-col items-center">
+        
+        <!-- Milestone Date Pill -->
+        <div id="birthdayDate" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/[.15] border border-sky-300/[.35] text-sky-200 text-xs font-semibold tracking-widest uppercase mb-4">
+          <span>2000 . 12 . 03</span>
+          <span>•</span>
+          <span>Happy Birthday My Love</span>
+        </div>
+
+        <!-- Romantic Keepsake Header -->
+        <h2 class="font-serif-romantic text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-blue-200 to-sky-200 mb-4 leading-tight">
+          To My Hero, My Best Friend, My Heart
+        </h2>
+
+        <!-- Deeply Heartfelt Love Letter Card -->
+        <div id="birthdayLetter" class="w-full bg-white border border-blue-200 rounded-2xl p-5 sm:p-7 max-w-xl text-left shadow-lg mb-6 space-y-4 text-slate-800 text-sm sm:text-base leading-relaxed">
+          <p class="font-serif-romantic text-2xl sm:text-3xl font-bold text-blue-950">Happy 26th birthday, my love. 🎂❤️</p>
+          <p>Today I'm thinking about the day you were born, and I'm so thankful for it. Without it I wouldn't have you, and you're the best thing that ever happened to my heart.</p>
+          <p>You love in a way that doesn't need a hug to be felt. Across every mile and every time zone, I've never doubted for a second that I'm cherished. You show up for me, you listen, you make me feel safe, and you make me believe in us even on the days when missing you is hard. Loving you has made me softer, braver, and happier than I knew I could be.</p>
+          <p>I want you to know how much I believe in you. You have a good heart, a strong mind, and a quiet determination that I admire so much. I know you're going to build something beautiful with your life. I wish for the career you dream about and the success you've earned with every late night and every sacrifice. I wish for peace in your heart and good health in your body. I wish that every door you've been knocking on finally opens, and that you walk through with the confidence you deserve.</p>
+          <p>Whatever your future holds, I want you to remember that you never have to chase it alone. I'll be cheering for you louder than anyone, holding your hand through the hard moments and celebrating every win with you. My dream for you is a life full of success, joy, and love, and I hope I get to be a part of every chapter.</p>
+          <p>I can't wait for the day we're finally in the same place and I can hold you without a screen between us. Until then, my heart stays with you.</p>
+          <p class="border-t border-blue-100 pt-4 font-semibold text-blue-900">Happy birthday, my love. May this year be your best one yet. I love you, today and always. 🎉💖</p>
+        </div>
+
+        <!-- Replay Actions -->
+        <div id="replayActions" class="flex flex-wrap items-center justify-center gap-3">
+          <button id="replayKissesBtn" class="px-5 py-3 rounded-xl bg-blue-600/90 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+            💋 Replay Bubu's 3 Kisses
+          </button>
+          <button id="replayGameBtn" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-semibold text-xs sm:text-sm border border-slate-700 shadow-lg transition cursor-pointer">
+            🏏 Play Cricket Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-[11px] text-slate-500 py-2">
+    Dedicated with endless love • Born 2000.12.03
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. REALISTIC WEB AUDIO SYNTHESIZER (No external URLs needed)
+     * ============================================================================
+     */
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        return this.muted;
+      }
+
+      playPitchBounce() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.08);
+
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.095);
+      }
+
+      playWillowCrack(power = 1) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        // Crisp wooden crack transient + low body thump
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240 + power * 180, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+
+        gain.gain.setValueAtTime(0.55, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+
+      playStadiumCheer() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        // Warm triumphant chord swell
+        const freqs = [261.63, 329.63, 392.00, 523.25];
+        freqs.forEach((f, i) => {
+          const start = this.ctx.currentTime + i * 0.06;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.01, start);
+          gain.gain.linearRampToValueAtTime(0.16, start + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.66);
+        });
+      }
+
+      playWicketSound() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(85, now + 0.3);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.33);
+      }
+
+      playSoftKiss(pitchOffset = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440 + pitchOffset, now);
+        osc.frequency.exponentialRampToValueAtTime(920 + pitchOffset, now + 0.13);
+        osc.frequency.exponentialRampToValueAtTime(600 + pitchOffset, now + 0.24);
+
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.32, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+
+      playRomanticPianoMelody() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        // Warm, gentle romantic arpeggio + Happy Birthday motif
+        const notes = [
+          { f: 261.63, d: 0.32, t: 0.0 },
+          { f: 261.63, d: 0.32, t: 0.34 },
+          { f: 293.66, d: 0.55, t: 0.68 },
+          { f: 261.63, d: 0.55, t: 1.25 },
+          { f: 349.23, d: 0.55, t: 1.82 },
+          { f: 329.63, d: 0.95, t: 2.40 }
+        ];
+
+        notes.forEach(n => {
+          const start = this.ctx.currentTime + n.t;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.f, start);
+          gain.gain.setValueAtTime(0.01, start);
+          gain.gain.linearRampToValueAtTime(0.24, start + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + n.d);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + n.d + 0.03);
+        });
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+    soundToggleBtn.addEventListener('click', () => {
+      const isMuted = sfx.toggleMute();
+      soundIcon.textContent = isMuted ? '🔇' : '🔊';
+      soundLabel.textContent = isMuted ? 'Muted' : 'Audio On';
+    });
+
+    /**
+     * ============================================================================
+     * 2. STAGE 1: REALISTIC GOLDEN-HOUR STADIUM CRICKET
+     * ============================================================================
+     */
+    const stageCricket = document.getElementById('stageCricket');
+    const stageBubu = document.getElementById('stageBubu');
+    const stageWish = document.getElementById('stageWish');
+
+    const canvas = document.getElementById('cricketCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasContainer = document.getElementById('canvasContainer');
+
+    const runsDisplay = document.getElementById('runsDisplay');
+    const ballsDisplay = document.getElementById('ballsDisplay');
+    const wicketsDisplay = document.getElementById('wicketsDisplay');
+    const commentaryBanner = document.getElementById('commentaryBanner');
+    const gameOverlay = document.getElementById('gameOverlay');
+    const overlayTitle = document.getElementById('overlayTitle');
+    const overlayDesc = document.getElementById('overlayDesc');
+    const startMatchBtn = document.getElementById('startMatchBtn');
+    const swingBtn = document.getElementById('swingBtn');
+
+    const TARGET_RUNS = 6;
+    const TOTAL_BALLS = 6;
+    const MAX_WICKETS = 3;
+
+    let gameState = {
+      running: false,
+      runs: 0,
+      ballsLeft: TOTAL_BALLS,
+      wickets: 0,
+      hitSix: false,
+      phase: 'IDLE', // IDLE, BOWLING, HIT_FLIGHT, RESULT_PAUSE
+      ball: {
+        x: 0,
+        y: 0,
+        z: 0,
+        speed: 0.0145,
+        curve: 0,
+        bounced: false,
+        seamAngle: 0,
+        hitVx: 0,
+        hitVy: 0,
+        radius: 8
+      },
+      batSwingTimer: 0,
+      dustParticles: [],
+      shakeTimer: 0
+    };
+
+    function resizeCanvas() {
+      const rect = canvasContainer.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function showCommentary(text, colorClass = 'text-sky-300') {
+      commentaryBanner.textContent = text;
+      commentaryBanner.className = `pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-slate-950/90 border border-sky-400/50 font-bold text-xs sm:text-base tracking-wide shadow-xl transition-opacity duration-200 whitespace-nowrap ${colorClass}`;
+      commentaryBanner.style.opacity = '1';
+      clearTimeout(commentaryBanner._timer);
+      commentaryBanner._timer = setTimeout(() => {
+        commentaryBanner.style.opacity = '0';
+      }, 1350);
+    }
+
+    function updateScoreboardUI() {
+      runsDisplay.textContent = gameState.runs;
+      ballsDisplay.textContent = gameState.ballsLeft;
+      wicketsDisplay.textContent = gameState.wickets;
+    }
+
+    function spawnPitchDust(x, y, color = 'rgba(186, 230, 253, 0.75)') {
+      for (let i = 0; i < 16; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 4.5;
+        gameState.dustParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1,
+          life: 1,
+          color
+        });
+      }
+    }
+
+    function bowlNextBall() {
+      if (gameState.hitSix || gameState.runs >= TARGET_RUNS) {
+        handleMatchWin();
+        return;
+      }
+      if (gameState.ballsLeft <= 0 || gameState.wickets >= MAX_WICKETS) {
+        handleMatchLoss();
+        return;
+      }
+
+      gameState.phase = 'BOWLING';
+      gameState.ball.z = 0;
+      gameState.ball.bounced = false;
+      gameState.ball.speed = 0.014 + Math.random() * 0.004;
+      gameState.ball.curve = (Math.random() - 0.5) * 20;
+    }
+
+    function startMatch() {
+      sfx.init();
+      gameState.runs = 0;
+      gameState.ballsLeft = TOTAL_BALLS;
+      gameState.wickets = 0;
+      gameState.hitSix = false;
+      gameState.running = true;
+      gameState.dustParticles = [];
+      updateScoreboardUI();
+      gameOverlay.classList.add('hidden');
+      showCommentary('WATCH THE SEAM • SMASH A 6!', 'text-emerald-300');
+      setTimeout(bowlNextBall, 700);
+    }
+
+    function swingBat() {
+      if (!gameState.running) return;
+      if (gameState.batSwingTimer <= 0) {
+        gameState.batSwingTimer = 1.0;
+      }
+
+      if (gameState.phase !== 'BOWLING') return;
+
+      const z = gameState.ball.z;
+      const diff = Math.abs(z - 0.85);
+
+      if (diff <= 0.15) {
+        gameState.phase = 'HIT_FLIGHT';
+        gameState.ballsLeft--;
+
+        let runsScored = 1;
+        let label = 'TIMED FOR A SINGLE • 1 RUN';
+        let color = 'text-sky-300';
+
+        if (diff <= 0.055) {
+          runsScored = 6;
+          gameState.hitSix = true;
+          label = 'CLEAN STRIKE! MASSIVE SIX! 🚀';
+          color = 'text-sky-300';
+          gameState.shakeTimer = 10;
+          sfx.playWillowCrack(1.5);
+          sfx.playStadiumCheer();
+        } else if (diff <= 0.088) {
+          runsScored = 4;
+          label = 'PIERCED THE GAP • FOUR! ⚡';
+          color = 'text-emerald-300';
+          gameState.shakeTimer = 5;
+          sfx.playWillowCrack(1.15);
+          sfx.playStadiumCheer();
+        } else if (diff <= 0.118) {
+          runsScored = 2;
+          label = 'GOOD PLACEMENT • 2 RUNS';
+          color = 'text-teal-300';
+          sfx.playWillowCrack(0.9);
+        } else {
+          runsScored = 1;
+          sfx.playWillowCrack(0.7);
+        }
+
+        gameState.runs += runsScored;
+        updateScoreboardUI();
+        showCommentary(label, color);
+
+        const w = canvasContainer.clientWidth;
+        const h = canvasContainer.clientHeight;
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.95;
+        const power = runsScored === 6 ? 15 : runsScored === 4 ? 11.5 : 7.5;
+        gameState.ball.hitVx = Math.cos(angle) * power;
+        gameState.ball.hitVy = Math.sin(angle) * power;
+
+        spawnPitchDust(w * 0.5, h * 0.78, runsScored >= 4 ? 'rgba(125, 211, 252, 0.85)' : 'rgba(255, 255, 255, 0.7)');
+
+        if (runsScored === 6 || gameState.runs >= TARGET_RUNS) {
+          setTimeout(() => {
+            handleMatchWin();
+          }, 950);
+        } else {
+          setTimeout(() => {
+            bowlNextBall();
+          }, 1250);
+        }
+      }
+    }
+
+    function handleMatchWin() {
+      if (!gameState.running) return;
+      gameState.running = false;
+      gameState.phase = 'IDLE';
+      sfx.playStadiumCheer();
+      showCommentary('VICTORY! BUBU IS WAITING FOR YOU ❤️', 'text-blue-300');
+
+      setTimeout(() => {
+        stageCricket.classList.add('hidden');
+        stageBubu.classList.remove('hidden');
+        stageBubu.classList.add('animate-warm-reveal');
+        initBubuKissStage();
+      }, 950);
+    }
+
+    function handleMatchLoss() {
+      gameState.running = false;
+      gameState.phase = 'IDLE';
+      overlayTitle.textContent = 'Almost Had That Sixer!';
+      overlayDesc.innerHTML = `You scored <span class="text-sky-300 font-bold">${gameState.runs}</span> runs. Take guard again and send one into the twilight stands for Bubu!`;
+      startMatchBtn.textContent = 'BAT AGAIN 🏏';
+      gameOverlay.classList.remove('hidden');
+    }
+
+    startMatchBtn.addEventListener('click', startMatch);
+    swingBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      swingBat();
+    });
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      swingBat();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !stageCricket.classList.contains('hidden')) {
+        e.preventDefault();
+        if (!gameState.running && !gameOverlay.classList.contains('hidden')) {
+          startMatch();
+        } else {
+          swingBat();
+        }
+      }
+    });
+
+    // Realistic Golden-Hour Stadium Renderer
+    function renderCricketLoop() {
+      const w = canvasContainer.clientWidth;
+      const h = canvasContainer.clientHeight;
+
+      ctx.save();
+      if (gameState.shakeTimer > 0) {
+        const dx = (Math.random() - 0.5) * 6;
+        const dy = (Math.random() - 0.5) * 6;
+        ctx.translate(dx, dy);
+        gameState.shakeTimer--;
+      }
+
+      // 1. Realistic Golden Sunset / Twilight Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.38);
+      skyGrad.addColorStop(0, '#0f172a');
+      skyGrad.addColorStop(0.55, '#1d3e70');
+      skyGrad.addColorStop(1, '#477db3');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h * 0.38);
+
+      // Warm Sunset Horizon Glow
+      const sunGlow = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.35, w * 0.45);
+      sunGlow.addColorStop(0, 'rgba(125, 211, 252, 0.45)');
+      sunGlow.addColorStop(1, 'rgba(125, 211, 252, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, w, h * 0.38);
+
+      // Stadium Floodlight Towers & Realistic Light Beams
+      const drawFloodlightTower = (tx) => {
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(tx, h * 0.28);
+        ctx.lineTo(tx, h * 0.08);
+        ctx.stroke();
+
+        // Light bank
+        ctx.fillStyle = '#eff6ff';
+        ctx.fillRect(tx - 14, h * 0.06, 28, 10);
+
+        // Soft volumetric light cone
+        const beam = ctx.createLinearGradient(tx, h * 0.08, w * 0.5, h * 0.65);
+        beam.addColorStop(0, 'rgba(219, 234, 254, 0.22)');
+        beam.addColorStop(1, 'rgba(219, 234, 254, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(tx - 14, h * 0.08);
+        ctx.lineTo(tx + 14, h * 0.08);
+        ctx.lineTo(w * 0.5 + 90, h * 0.75);
+        ctx.lineTo(w * 0.5 - 90, h * 0.75);
+        ctx.closePath();
+        ctx.fill();
+      };
+      drawFloodlightTower(w * 0.14);
+      drawFloodlightTower(w * 0.86);
+
+      // Realistic Stadium Tiered Stands Silhouette
+      ctx.fillStyle = '#101f3c';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.36);
+      ctx.lineTo(0, h * 0.25);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.20, w, h * 0.25);
+      ctx.lineTo(w, h * 0.36);
+      ctx.closePath();
+      ctx.fill();
+
+      // 2. Realistic Mowed Grass Outfield with Alternating Stripes
+      const outfieldTop = h * 0.35;
+      const stripeCount = 8;
+      const stripeH = (h - outfieldTop) / stripeCount;
+      for (let i = 0; i < stripeCount; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#14532d' : '#166534';
+        ctx.fillRect(0, outfieldTop + i * stripeH, w, stripeH + 1);
+      }
+
+      // Subtle Stadium Depth Vignette on Grass
+      const grassShade = ctx.createRadialGradient(w * 0.5, h * 0.65, w * 0.1, w * 0.5, h * 0.65, w * 0.65);
+      grassShade.addColorStop(0, 'rgba(254, 240, 138, 0.08)');
+      grassShade.addColorStop(1, 'rgba(6, 78, 59, 0.45)');
+      ctx.fillStyle = grassShade;
+      ctx.fillRect(0, outfieldTop, w, h - outfieldTop);
+
+      // Boundary Rope & Advertising Skirt
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.66, w * 0.47, h * 0.29, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 3. Realistic Rolled Clay Cricket Pitch
+      const topPitchW = w * 0.11;
+      const botPitchW = w * 0.34;
+      const pitchTopY = h * 0.36;
+      const pitchBotY = h * 0.95;
+
+      const pitchGrad = ctx.createLinearGradient(0, pitchTopY, 0, pitchBotY);
+      pitchGrad.addColorStop(0, '#cbb389');
+      pitchGrad.addColorStop(0.5, '#dec8a0');
+      pitchGrad.addColorStop(1, '#d2b88c');
+
+      ctx.fillStyle = pitchGrad;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - topPitchW / 2, pitchTopY);
+      ctx.lineTo(w * 0.5 + topPitchW / 2, pitchTopY);
+      ctx.lineTo(w * 0.5 + botPitchW / 2, pitchBotY);
+      ctx.lineTo(w * 0.5 - botPitchW / 2, pitchBotY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Footmarks & Pitch Wear Texture
+      ctx.fillStyle = 'rgba(120, 90, 50, 0.18)';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5 - 8, pitchTopY + (pitchBotY - pitchTopY) * 0.62, 14, 5, 0.1, 0, Math.PI * 2);
+      ctx.ellipse(w * 0.5 + 10, pitchTopY + (pitchBotY - pitchTopY) * 0.82, 18, 6, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crease Markings
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - topPitchW * 0.65, pitchTopY + 12);
+      ctx.lineTo(w * 0.5 + topPitchW * 0.65, pitchTopY + 12);
+      ctx.stroke();
+
+      // Golden Timing Zone at Batting Crease
+      const creaseY = pitchTopY + (pitchBotY - pitchTopY) * 0.82;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.fillRect(w * 0.5 - botPitchW * 0.44, creaseY - 11, botPitchW * 0.88, 22);
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - botPitchW * 0.54, creaseY);
+      ctx.lineTo(w * 0.5 + botPitchW * 0.54, creaseY);
+      ctx.stroke();
+
+      // 4. Realistic Wooden Stumps & Bails
+      // Far Stumps
+      ctx.fillStyle = '#b45309';
+      [-5, 0, 5].forEach(offset => {
+        ctx.fillRect(w * 0.5 + offset - 1.2, pitchTopY - 14, 2.4, 18);
+      });
+
+      // Near Stumps (Ash Wood with Bails)
+      const nearStumpY = pitchTopY + (pitchBotY - pitchTopY) * 0.91;
+      [-13, 0, 13].forEach(offset => {
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillRect(w * 0.5 + offset - 2, nearStumpY - 28, 4, 34);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(w * 0.5 + offset - 2, nearStumpY - 28, 1.5, 34);
+      });
+      // Wooden Bails on top
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(w * 0.5 - 14, nearStumpY - 30, 13, 2.5);
+      ctx.fillRect(w * 0.5 + 1, nearStumpY - 30, 13, 2.5);
+
+      // 5. Realistic Batter & English Willow Bat
+      const batBaseX = w * 0.5 - 34;
+      const batBaseY = creaseY - 8;
+
+      // Batter Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath();
+      ctx.ellipse(batBaseX - 4, batBaseY + 2, 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Batting Pads
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.roundRect(batBaseX - 15, batBaseY - 20, 9, 20, 3);
+      ctx.roundRect(batBaseX - 4, batBaseY - 20, 9, 20, 3);
+      ctx.fill();
+
+      // Jersey Torso
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.roundRect(batBaseX - 17, batBaseY - 46, 24, 28, 7);
+      ctx.fill();
+
+      // Helmet & Grille
+      ctx.fillStyle = '#172554';
+      ctx.beginPath();
+      ctx.arc(batBaseX - 5, batBaseY - 56, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(batBaseX - 2, batBaseY - 55, 8.5, -0.25, 0.75);
+      ctx.stroke();
+
+      // English Willow Bat Swing
+      if (gameState.batSwingTimer > 0) {
+        gameState.batSwingTimer = Math.max(0, gameState.batSwingTimer - 0.075);
+      }
+      const swingAngle = gameState.batSwingTimer > 0
+        ? -0.35 + Math.sin(gameState.batSwingTimer * Math.PI) * 1.95
+        : -0.32;
+
+      ctx.save();
+      ctx.translate(batBaseX + 6, batBaseY - 27);
+      ctx.rotate(swingAngle);
+      // Grip
+      ctx.fillStyle = '#101f3c';
+      ctx.fillRect(-2.5, 0, 5, 13);
+      // Willow Blade with realistic wood shading
+      const woodGrad = ctx.createLinearGradient(-6, 13, 6, 48);
+      woodGrad.addColorStop(0, '#f3d5a5');
+      woodGrad.addColorStop(1, '#c89654');
+      ctx.fillStyle = woodGrad;
+      ctx.beginPath();
+      ctx.roundRect(-6, 13, 12, 36, 2.5);
+      ctx.fill();
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. Realistic Cricket Ball with 3D Shading & Stitched Seam
+      const drawRealisticBall = (bx, by, br, seamAngle) => {
+        const ballGrad = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.15, bx, by, br);
+        ballGrad.addColorStop(0, '#fca5a5');
+        ballGrad.addColorStop(0.35, '#dc2626');
+        ballGrad.addColorStop(1, '#7f1d1d');
+
+        ctx.fillStyle = ballGrad;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stitched White Seam
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(seamAngle);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = Math.max(1, br * 0.14);
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, br * 0.82, br * 0.32, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      if (gameState.phase === 'BOWLING') {
+        gameState.ball.z += gameState.ball.speed;
+        gameState.ball.seamAngle += 0.25;
+
+        const z = gameState.ball.z;
+        // Realistic pitch bounce around z = 0.62
+        let bounceHeight = 0;
+        if (z < 0.62) {
+          bounceHeight = Math.sin((z / 0.62) * Math.PI) * 14;
+        } else {
+          if (!gameState.ball.bounced) {
+            gameState.ball.bounced = true;
+            sfx.playPitchBounce();
+          }
+          bounceHeight = Math.sin(((z - 0.62) / 0.38) * Math.PI) * 11;
+        }
+
+        const bx = w * 0.5 + Math.sin(z * Math.PI) * gameState.ball.curve;
+        const groundY = pitchTopY + (pitchBotY - pitchTopY) * z;
+        const by = groundY - bounceHeight;
+        const br = 4.5 + z * 7.5;
+
+        gameState.ball.x = bx;
+        gameState.ball.y = by;
+        gameState.ball.radius = br;
+
+        // Ground Contact Shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(bx, groundY + 2, br * 0.9, br * 0.38, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawRealisticBall(bx, by, br, gameState.ball.seamAngle);
+
+        // Check if bowled past crease
+        if (z >= 1.03) {
+          gameState.phase = 'RESULT_PAUSE';
+          gameState.ballsLeft--;
+          gameState.wickets++;
+          updateScoreboardUI();
+          sfx.playWicketSound();
+          gameState.shakeTimer = 8;
+          showCommentary('MISSED THE LINE • WICKET!', 'text-blue-400');
+
+          setTimeout(() => {
+            bowlNextBall();
+          }, 1250);
+        }
+      } else if (gameState.phase === 'HIT_FLIGHT') {
+        gameState.ball.x += gameState.ball.hitVx;
+        gameState.ball.y += gameState.ball.hitVy;
+        gameState.ball.radius = Math.max(3.5, gameState.ball.radius * 0.985);
+        gameState.ball.seamAngle += 0.35;
+
+        drawRealisticBall(gameState.ball.x, gameState.ball.y, gameState.ball.radius, gameState.ball.seamAngle);
+      }
+
+      // 7. Subtle Dust / Impact Particles
+      for (let i = gameState.dustParticles.length - 1; i >= 0; i--) {
+        const p = gameState.dustParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.035;
+        if (p.life <= 0) {
+          gameState.dustParticles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+      requestAnimationFrame(renderCricketLoop);
+    }
+
+    /**
+     * ============================================================================
+     * 3. STAGE 2: AUTHENTIC BUBU & DUDU 3-KISS SEQUENCE (NO CONFETTI)
+     * ============================================================================
+     */
+    const bubuCharacter = document.getElementById('bubuCharacter');
+    const duduCharacter = document.getElementById('duduCharacter');
+    const duduCheekLeft = document.getElementById('duduCheekLeft');
+    const duduCheekRight = document.getElementById('duduCheekRight');
+    const bigKissPopup = document.getElementById('bigKissPopup');
+    const kissStageArea = document.getElementById('kissStageArea');
+    const giveKissBtn = document.getElementById('giveKissBtn');
+    const kissSubtitle = document.getElementById('kissSubtitle');
+
+    let kissCount = 0;
+    let isKissAnimating = false;
+    let autoKissTimer = null;
+
+    function spawnFloatingHearts(count = 7) {
+      const heartSymbols = ['💋', '❤️', '💖', '💕'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart-particle text-xl sm:text-2xl';
+        el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        el.style.left = `${47 + (Math.random() - 0.5) * 32}%`;
+        el.style.top = `${44 + (Math.random() - 0.5) * 16}%`;
+        el.style.animationDelay = `${i * 0.08}s`;
+        kissStageArea.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function performSingleKiss() {
+      if (isKissAnimating || kissCount >= 3) return;
+      isKissAnimating = true;
+      kissCount++;
+
+      sfx.playSoftKiss(kissCount * 85);
+
+      bubuCharacter.classList.remove('animate-bubu-kiss');
+      duduCharacter.classList.remove('animate-dudu-happy');
+      void bubuCharacter.offsetWidth;
+      bubuCharacter.classList.add('animate-bubu-kiss');
+      duduCharacter.classList.add('animate-dudu-happy');
+
+      // Deepen Dudu's rosy blush with each kiss
+      const blushOpacity = Math.min(1, 0.5 + kissCount * 0.17);
+      duduCheekLeft.setAttribute('opacity', blushOpacity);
+      duduCheekRight.setAttribute('opacity', blushOpacity);
+
+      const labels = ['Kiss #1 💋', 'Kiss #2 💋💋', 'Kiss #3 💋💋💋'];
+      bigKissPopup.textContent = labels[kissCount - 1];
+      bigKissPopup.style.opacity = '1';
+      bigKissPopup.style.transform = 'translate(-50%, -6px) scale(1.08)';
+
+      const badge = document.getElementById(`kissBadge${kissCount}`);
+      if (badge) {
+        badge.className = 'px-3.5 py-1.5 rounded-full bg-blue-500/90 text-white border border-blue-300/80 font-bold text-xs sm:text-sm shadow-lg scale-105 transition-all duration-300';
+      }
+
+      spawnFloatingHearts(7);
+
+      setTimeout(() => {
+        bigKissPopup.style.opacity = '0';
+        bigKissPopup.style.transform = 'translate(-50%, 0px) scale(1)';
+        isKissAnimating = false;
+
+        if (kissCount < 3) {
+          giveKissBtn.textContent = `💋 Receive Kiss #${kissCount + 1} from Bubu`;
+          kissSubtitle.textContent = `${3 - kissCount} more birthday ${3 - kissCount === 1 ? 'kiss' : 'kisses'} waiting for you...`;
+        } else {
+          giveKissBtn.textContent = '💌 Opening Your Birthday Letter...';
+          kissSubtitle.textContent = 'All 3 kisses delivered with all my love ❤️';
+          setTimeout(() => {
+            showBirthdayWishFinale();
+          }, 1150);
+        }
+      }, 900);
+    }
+
+    function initBubuKissStage() {
+      kissCount = 0;
+      isKissAnimating = false;
+      duduCheekLeft.setAttribute('opacity', '0.5');
+      duduCheekRight.setAttribute('opacity', '0.5');
+      kissSubtitle.textContent = 'Bubu is coming close to give you 3 sweet kisses...';
+      giveKissBtn.textContent = '💋 Receive Kiss #1 from Bubu';
+
+      [1, 2, 3].forEach(num => {
+        const b = document.getElementById(`kissBadge${num}`);
+        b.className = 'px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 text-slate-400 font-semibold text-xs sm:text-sm transition-all duration-300';
+      });
+
+      clearInterval(autoKissTimer);
+      setTimeout(() => performSingleKiss(), 650);
+      autoKissTimer = setInterval(() => {
+        if (kissCount < 3) {
+          performSingleKiss();
+        } else {
+          clearInterval(autoKissTimer);
+        }
+      }, 1500);
+    }
+
+    giveKissBtn.addEventListener('click', () => {
+      clearInterval(autoKissTimer);
+      performSingleKiss();
+      if (kissCount < 3) {
+        autoKissTimer = setInterval(() => {
+          if (kissCount < 3) performSingleKiss();
+          else clearInterval(autoKissTimer);
+        }, 1500);
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 4. STAGE 3: HEARTFELT BIRTHDAY LOVE LETTER (STRICTLY NO CONFETTI)
+     * ============================================================================
+     */
+    function showBirthdayWishFinale() {
+      stageBubu.classList.add('hidden');
+      stageWish.classList.remove('hidden');
+      stageWish.classList.add('animate-warm-reveal');
+      sfx.playRomanticPianoMelody();
+    }
+
+    document.getElementById('replayKissesBtn').addEventListener('click', () => {
+      stageWish.classList.add('hidden');
+      stageBubu.classList.remove('hidden');
+      initBubuKissStage();
+    });
+
+    document.getElementById('replayGameBtn').addEventListener('click', () => {
+      stageWish.classList.add('hidden');
+      stageCricket.classList.remove('hidden');
+      resizeCanvas();
+      startMatch();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      renderCricketLoop();
+    };
+  </script>
+</body>
+</html>
