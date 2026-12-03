@@ -469,6 +469,13 @@
           <p class="border-t border-blue-100 pt-4 font-semibold text-blue-900">Happy birthday, my love. May this year be your best one yet. I love you, today and always. 🎉💖</p>
         </div>
 
+        <button id="giftRevealBtn" type="button" aria-expanded="false" aria-controls="birthdayGift" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg transition cursor-pointer mb-5">
+          🎁 Open your birthday gift
+        </button>
+        <div id="birthdayGift" class="hidden w-full max-w-xl bg-white border border-sky-200 rounded-2xl p-3 shadow-lg mb-6">
+          <img class="wish-illustration" src="./birthday-gift.jfif" loading="lazy" decoding="async" alt="A birthday gift chosen for you">
+        </div>
+
         <!-- Replay Actions -->
         <div id="replayActions" class="flex flex-wrap items-center justify-center gap-3">
           <button id="replayKissesBtn" class="px-5 py-3 rounded-xl bg-blue-600/90 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg transition cursor-pointer">
@@ -1343,8 +1350,21 @@
       stageBubu.classList.add('hidden');
       stageWish.classList.remove('hidden');
       stageWish.classList.add('animate-warm-reveal');
+      document.getElementById('birthdayGift').classList.add('hidden');
+      document.getElementById('giftRevealBtn').setAttribute('aria-expanded', 'false');
+      document.getElementById('giftRevealBtn').textContent = '🎁 Open your birthday gift';
       sfx.playRomanticPianoMelody();
     }
+
+    document.getElementById('giftRevealBtn').addEventListener('click', (event) => {
+      const button = event.currentTarget;
+      const gift = document.getElementById('birthdayGift');
+      const isOpening = gift.classList.contains('hidden');
+
+      gift.classList.toggle('hidden', !isOpening);
+      button.setAttribute('aria-expanded', String(isOpening));
+      button.textContent = isOpening ? '💙 Hide your gift' : '🎁 Open your birthday gift';
+    });
 
     document.getElementById('replayKissesBtn').addEventListener('click', () => {
       stageWish.classList.add('hidden');
